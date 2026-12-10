@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Умови та розгалуження — 8 клас</title>
+<meta name="claude:search" content="Навчальний інтерактив для 8 класу з інформатики: умови та розгалуження в Python (if, else, elif, оператори, цикли). Має чотири розділи: теорія, тренажер, тест і оцінка до 9 балів, плюс три задачі в yePython для 12 балів. Світлий акуратний дизайн з вкладками.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2340;--mut:#5b6280;--ac:#2f3a8f;--ac2:#ff9f1c;--ok:#1f9d55;--bad:#d64545;--code:#10162f;--codetx:#e8ecff;--bd:#dfe3f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121528;--card:#1b2040;--tx:#eceffd;--mut:#a7aed0;--ac:#8fa2ff;--ac2:#ffb54d;--ok:#4cc884;--bad:#ff7a7a;--code:#0a0d1d;--codetx:#e8ecff;--bd:#2d3461}}
+:root[data-theme="dark"]{--bg:#121528;--card:#1b2040;--tx:#eceffd;--mut:#a7aed0;--ac:#8fa2ff;--ac2:#ffb54d;--ok:#4cc884;--bad:#ff7a7a;--code:#0a0d1d;--codetx:#e8ecff;--bd:#2d3461}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.2em 0}h2{font-size:1.2rem;margin:.2em 0 .6em}
+.sub{color:var(--mut);margin:0 0 12px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+nav button{flex:1;min-width:110px;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.on{color:#10162f}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+pre{background:var(--code);color:var(--codetx);padding:12px;border-radius:10px;overflow-x:auto;margin:8px 0;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bd);padding:1px 5px;border-radius:5px}
+table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid var(--bd);padding:6px 8px;text-align:left}
+.tbl{overflow-x:auto}
+button.b{background:var(--ac2);color:#1d2340;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+button.b:disabled{opacity:.5}
+select,input[type=text]{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.fb{margin-top:8px;font-weight:600}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.pts{float:right;background:var(--ac);color:#fff;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pts{color:#10162f}}
+.big{font-size:2.6rem;font-weight:800;color:var(--ac)}
+.hide{display:none}a{color:var(--ac)}
+label.ck{display:flex;gap:8px;align-items:center;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Умови та розгалуження</h1>
+<p class="sub">Інформатика, 8 клас · Python · <a href="https://youtu.be/-bCKICUAJ_s" target="_blank" rel="noopener">відео уроку</a></p>
+<nav id="nav"></nav>
+
+<section id="s0">
+<span class="pts" id="p0">0 / 1</span>
+<h2>Теорія</h2>
+<p class="sub">Прочитай кожен блок і познач його. Усі шість блоків = 1 бал.</p>
+<div id="theory"></div>
+</section>
+
+<section id="s1" class="hide">
+<span class="pts" id="p1">0 / 3</span>
+<h2>Тренажер</h2>
+<p class="sub">Три завдання, по 1 балу. Кількість спроб необмежена.</p>
+<div id="trainer"></div>
+</section>
+
+<section id="s2" class="hide">
+<span class="pts" id="p2">0 / 5</span>
+<h2>Тест</h2>
+<p class="sub">П’ять питань, по 1 балу. Відповідь можна дати лише один раз.</p>
+<div id="test"></div>
+</section>
+
+<section id="s3" class="hide">
+<h2>Оцінка</h2>
+<div class="card" style="text-align:center">
+<div class="big"><span id="tot">0</span> / 9</div>
+<div id="lvl" class="sub"></div>
+</div>
+<table><tr><th>Розділ</th><th>Бали</th></tr>
+<tr><td>Теорія</td><td id="r0"></td></tr><tr><td>Тренажер</td><td id="r1"></td></tr><tr><td>Тест</td><td id="r2"></td></tr></table>
+<div class="card">
+<h2>Бонус: від 9 до 12 балів</h2>
+<p>Щоб отримати <b>12 балів</b>, виконай три задачі в <a href="https://yepython.pp.ua/" target="_blank" rel="noopener">yePython</a> (умови — на зображенні від вчителя). Познач виконані:</p>
+<label class="ck"><input type="checkbox" class="bx"> Задача 1 (+1 бал)</label>
+<label class="ck"><input type="checkbox" class="bx"> Задача 2 (+1 бал)</label>
+<label class="ck"><input type="checkbox" class="bx"> Задача 3 (+1 бал)</label>
+<p class="sub">Остаточну оцінку підтверджує вчитель за результатами в yePython.</p>
+<div class="big" style="font-size:1.6rem">Підсумок: <span id="fin">0</span> / 12</div>
+</div>
+</section>
+</div>
+
+<script>
+var scores={t:0,tr:0,te:0};
+var names=["Теорія","Тренажер","Тест","Оцінка"];
+var nav=document.getElementById("nav");
+names.forEach(function(n,i){var b=document.createElement("button");b.textContent=n;b.onclick=function(){show(i)};nav.appendChild(b)});
+function show(i){for(var k=0;k<4;k++){document.getElementById("s"+k).classList.toggle("hide",k!==i);nav.children[k].classList.toggle("on",k===i)}if(i===3)upd();window.scrollTo(0,0)}
+function upd(){
+var s=scores,tot=s.t+s.tr+s.te;
+document.getElementById("p0").textContent=s.t+" / 1";
+document.getElementById("p1").textContent=s.tr+" / 3";
+document.getElementById("p2").textContent=s.te+" / 5";
+document.getElementById("r0").textContent=s.t+" / 1";
+document.getElementById("r1").textContent=s.tr+" / 3";
+document.getElementById("r2").textContent=s.te+" / 5";
+document.getElementById("tot").textContent=tot;
+var l=tot>=8?"Чудово! Ти впевнено керуєш розгалуженнями.":tot>=5?"Добре! Повтори теми, де були помилки.":"Поверніться до теорії й спробуй ще раз.";
+document.getElementById("lvl").textContent=l;
+var x=document.querySelectorAll(".bx:checked").length;
+document.getElementById("fin").textContent=tot+(tot>=9?x:0);
+}
+document.addEventListener("change",function(e){if(e.target.classList.contains("bx"))upd()});
+
+/* THEORY */
+var T=[
+["Умова if","Програма може приймати рішення. Після слова <code>if</code> стоїть умова, а після неї двокрапка. Команди нижче (з відступом) виконуються, лише якщо умова істинна.","#Кваліфікація пройдена = 100\nif TriathlonPoints<100:\n    print('Спробуйте ще раз')\nif TriathlonPoints>=100:\n    print('Готуйтеся до наступної події')"],
+["Слово else","Не обов’язково перевіряти другу умову: <code>else</code> (інакше) виконується, коли умова після <code>if</code> хибна. Код стає коротшим.","if TriathlonPoints<100:\n    print('Спробуйте ще раз')\nelse:\n    print('Готуйтеся до наступної події')"],
+["Слово elif","Коли варіантів більше двох, використовуй <code>elif</code>. Виконається перша гілка, умова якої істинна, решта пропускаються.","if TriathlonPoints>=120:\n    MedalName='Золото'\nelif TriathlonPoints>=115:\n    MedalName='Срібло'\nelif TriathlonPoints>=110:\n    MedalName='Бронза'\nelse:\n    print('Наступного разу все вийде')"],
+["Оператори",'<div class="tbl"><table><tr><th>Умовні</th><th>Значення</th><th>Логічні</th><th>Значення</th></tr><tr><td><code>==</code></td><td>дорівнює</td><td><code>and</code></td><td>обидві сторони істинні</td></tr><tr><td><code>&gt;</code> <code>&lt;</code></td><td>більше / менше</td><td><code>or</code></td><td>одна зі сторін істинна</td></tr><tr><td><code>&gt;=</code> <code>&lt;=</code></td><td>більше або дорівнює / менше або дорівнює</td><td><code>not</code></td><td>заперечує істинність</td></tr><tr><td><code>!=</code></td><td>не дорівнює</td><td></td><td></td></tr></table></div>',""],
+["Цикли for і while","<code>for</code> — коли відомо, скільки разів повторювати (параметри <code>range(початок, кінець, крок)</code>, кінець не входить). <code>while</code> — повторює, поки умова істинна.","for i in range(25,1,-2):\n    print(i)   # 25, 23, ... 3\n\npassword=input('Введіть пароль: ')\nwhile len(password)<6:\n    print('Спробуйте ще раз.')\n    password=input('Введіть пароль: ')"],
+["break і continue","<code>break</code> достроково перериває цикл. <code>continue</code> пропускає поточний крок і переходить до наступної ітерації.","i = 0\nwhile i < 9:\n    i += 1\n    if i == 5:\n        print('Число 5 пропустимо')\n        continue\n    else:\n        print('Поточний індекс: ', i)"]
+];
+var th=document.getElementById("theory");
+T.forEach(function(t,i){
+var d=document.createElement("div");d.className="card";
+d.innerHTML="<b>"+(i+1)+". "+t[0]+"</b><p>"+t[1]+"</p>"+(t[2]?"<pre></pre>":"")+'<label class="ck"><input type="checkbox" class="tc"> Прочитано</label>';
+if(t[2])d.querySelector("pre").textContent=t[2];
+th.appendChild(d)});
+th.addEventListener("change",function(){scores.t=document.querySelectorAll(".tc:checked").length===T.length?1:0;upd()});
+
+/* TRAINER */
+var tr=document.getElementById("trainer");
+function sel(id,opts){return '<select id="'+id+'"><option value="">…</option>'+opts.map(function(o){return "<option>"+o+"</option>"}).join("")+"</select>"}
+var ex=[
+{h:"Завдання 1. Допиши код: якщо оцінка менше 5 — виведи «Повтори», інакше — «Молодець».",
+ body:function(){return "<pre style=\"white-space:pre\">if grade &lt; 5:\n    print('Повтори')\n</pre>"+sel("a1",["elif","else","if","while"])+"<pre style=\"white-space:pre\">:\n    print('Молодець')</pre>"},
+ chk:function(){return val("a1")==="else"}},
+{h:"Завдання 2. Яке значення отримає MedalName, якщо TriathlonPoints = 116?",
+ body:function(){return "<pre>if TriathlonPoints>=120:\n    MedalName='Золото'\nelif TriathlonPoints>=115:\n    MedalName='Срібло'\nelif TriathlonPoints>=110:\n    MedalName='Бронза'</pre>"+sel("a2",["Золото","Срібло","Бронза","Нічого"])},
+ chk:function(){return val("a2")==="Срібло"}},
+{h:"Завдання 3. Склади умову: «число x більше 0 І менше 10».",
+ body:function(){return "<pre style=\"white-space:pre\">if x "+"</pre>"+sel("a3",[">","<","==","!="])+" 0 "+sel("a3b",["and","or","not"])+" x "+sel("a3c",[">","<","==","!="])+" 10:"},
+ chk:function(){return val("a3")===">"&&val("a3b")==="and"&&val("a3c")==="<"}}
+];
+var done=[0,0,0];
+function val(id){return document.getElementById(id).value}
+ex.forEach(function(e,i){
+var d=document.createElement("div");d.className="card";
+d.innerHTML="<b>"+e.h+"</b>"+e.body()+'<p><button class="b">Перевірити</button></p><div class="fb"></div>';
+d.querySelector("button").onclick=function(){
+var f=d.querySelector(".fb");
+if(e.chk()){f.className="fb ok";f.textContent="Правильно! +1 бал";done[i]=1}
+else{f.className="fb bad";f.textContent="Ще не так. Перевір оператори й спробуй ще раз.";done[i]=0}
+scores.tr=done[0]+done[1]+done[2];upd()};
+tr.appendChild(d)});
+
+/* TEST */
+var Q=[
+["Що ставлять після умови в рядку з if?",["крапку з комою","двокрапку","дужку","знак =" ],1,"Після умови потрібна двокрапка, а команди нижче пишуть із відступом."],
+["Який оператор означає «не дорівнює»?",["==","=!","!=","<>"],2,"У Python «не дорівнює» записують як !=."],
+["x = 8. Яке значення має умова x < 5 or x > 6?",["True","False","Помилка","None"],0,"Хоча x &lt; 5 хибне, x &gt; 6 істинне, а для or досить однієї істинної сторони."],
+["Скільки разів виконається цикл for i in range(0,4)?",["3","4","5","нескінченно"],1,"i набуває значень 0, 1, 2, 3 — чотири повтори."],
+["Що робить оператор continue у циклі?",["завершує цикл повністю","пропускає поточний крок і переходить до наступного","повторює цикл спочатку з нуля","виводить значення змінної"],1,"continue «перестрибує» поточну ітерацію, а завершує цикл саме break."]
+];
+var te=document.getElementById("test"),got=[0,0,0,0,0];
+Q.forEach(function(q,i){
+var d=document.createElement("div");d.className="card";
+d.innerHTML="<b>"+(i+1)+". "+q[0]+"</b>";
+var fb=document.createElement("div");fb.className="fb";
+var bs=[];
+q[1].forEach(function(o,j){
+var b=document.createElement("button");b.className="opt";b.textContent=o;
+b.onclick=function(){
+bs.forEach(function(x){x.disabled=true});
+if(j===q[2]){b.classList.add("ok");fb.className="fb ok";fb.innerHTML="Правильно! "+q[3];got[i]=1}
+else{b.classList.add("bad");bs[q[2]].classList.add("ok");fb.className="fb bad";fb.innerHTML="Неправильно. "+q[3]}
+scores.te=got.reduce(function(a,c){return a+c},0);upd()};
+bs.push(b);d.appendChild(b)});
+d.appendChild(fb);te.appendChild(d)});
+
+show(0);upd();
+</script>
+</body>
+</html>
